@@ -870,42 +870,24 @@ void drawCoins() {
     if (c.collected) continue;
 
     float floatY =
-      c.y + sin(
-        frameCount * 0.09 +
-        c.x * 0.01
-      ) * 3;
+      c.y + sin(frameCount * 0.09 + c.x * 0.01) * 3;
 
-    // 模擬金幣旋轉
-    float coinW =
-      8 + 14 * abs(
-        cos(frameCount * 0.06 + c.x)
-      );
+    // 按鍵圖示背景
+    fill(#29475C);
+    rect(c.x - 13, floatY - 13, 26, 26, 5);
 
-    // 柔和光暈
-    fill(255, 210, 95, 35);
-    ellipse(c.x, floatY, 35, 35);
+    // 按鍵外框
+    stroke(#8BD9E5);
+    strokeWeight(2);
+    noFill();
+    rect(c.x - 13, floatY - 13, 26, 26, 5);
 
-    // 金幣外圈
-    fill(#DA9D36);
-    ellipse(c.x, floatY, coinW + 3, 23);
-
-    // 金幣內圈
-    fill(#FFE17C);
-    ellipse(c.x, floatY, coinW, 19);
-
-    // 反光
-    fill(255, 245, 175, 190);
-    ellipse(
-      c.x - coinW * 0.12,
-      floatY - 4,
-      max(2, coinW * 0.2),
-      6
-    );
-    // 顯示金幣指定按鍵
+   // 按鍵字母
+    noStroke();
     fill(255);
-    textSize(14);
     textAlign(CENTER, CENTER);
-    text(c.requiredKey, c.x, floatY - 25);
+    textSize(18);
+    text(c.requiredKey, c.x, floatY - 1);
   }
 }
 
@@ -1306,7 +1288,7 @@ class Coin {
   float x, y;
   boolean collected = false;
 
-  // 金幣指定按鍵
+  // 指定要按下的按鍵
   char requiredKey;
 
   Coin(float x, float y, char requiredKey) {
